@@ -2,6 +2,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.dagger.hilt)
+    alias(libs.plugins.devtools.ksp)
 }
 
 android {
@@ -63,4 +65,10 @@ dependencies {
     implementation(libs.converter.gson)
     // OkHttp Logging Interceptor (for debugging)
     implementation(libs.logging.interceptor)
+
+    // DI - Hilt
+    implementation(libs.hilt.android)
+    ksp(libs.androidx.hilt.compiler)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel)
+    ksp(libs.hilt.compiler)
 }
