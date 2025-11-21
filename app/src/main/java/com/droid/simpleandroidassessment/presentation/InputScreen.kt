@@ -20,11 +20,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 
 @Composable
 fun UserInputScreen(
     modifier: Modifier = Modifier,
-    viewModel: UserViewModel
+    viewModel: UserViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState
 
